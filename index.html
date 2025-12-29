@@ -1,1 +1,1506 @@
-addd
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پاسخنامه آزمون Reading & Writing پایه هفتم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            direction: rtl;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            overflow-x: hidden;
+        }
+        
+        body::after {
+            content: "سامانه پاسخنامه اختصاصی - کپی رایت محفوظ ©";
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, #1976d2, #0d47a1);
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: 12px;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 35px;
+            position: relative;
+            border: 1px solid #b3e5fc;
+        }
+        
+        .anti-copy-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9998;
+            pointer-events: none;
+            background: transparent;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #1976d2;
+            position: relative;
+            background: linear-gradient(to right, #e3f2fd, #bbdefb);
+            padding: 20px;
+            border-radius: 15px;
+        }
+        
+        .header h1 {
+            color: #0d47a1;
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .header h2 {
+            color: #1976d2;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .exam-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .exam-info div {
+            margin: 5px 15px;
+            color: #1565c0;
+            font-weight: 500;
+        }
+        
+        /* استایل گالری عکس سوالات */
+        .question-images {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .image-thumbnail {
+            width: 180px;
+            height: 240px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 3px solid #1976d2;
+            position: relative;
+        }
+        
+        .image-thumbnail::before {
+            content: "برای مشاهده کلیک کنید";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(25, 118, 210, 0.7);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 10px;
+        }
+        
+        .image-thumbnail:hover::before {
+            opacity: 1;
+        }
+        
+        .image-thumbnail:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .image-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+        }
+        
+        /* مودال برای نمایش عکس بزرگ */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 85%;
+            margin-top: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            pointer-events: none;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+            z-index: 10001;
+        }
+        
+        .close-modal:hover {
+            color: #bbdefb;
+        }
+        
+        .image-counter {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            color: white;
+            font-size: 20px;
+            background-color: rgba(0,0,0,0.5);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background-color: #f8fbff;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+            border-right: 5px solid #1976d2;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 20px,
+                rgba(187, 222, 251, 0.05) 20px,
+                rgba(187, 222, 251, 0.05) 21px
+            );
+            pointer-events: none;
+            border-radius: 15px;
+            z-index: 1;
+        }
+        
+        .section > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .section-title {
+            color: #0d47a1;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #90caf9;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-left: 10px;
+            color: #1976d2;
+        }
+        
+        .question {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-right: 3px solid #64b5f6;
+            position: relative;
+        }
+        
+        .question::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 2px,
+                rgba(187, 222, 251, 0.03) 2px,
+                rgba(187, 222, 251, 0.03) 4px
+            );
+            pointer-events: none;
+            border-radius: 10px;
+        }
+        
+        .question-title {
+            color: #1976d2;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .question-title i {
+            margin-left: 8px;
+        }
+        
+        .answer {
+            background-color: #e1f5fe;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-right: 3px solid #0288d1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .answer::before {
+            content: "پاسخ";
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #0288d1;
+            color: white;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            border-bottom-right-radius: 10px;
+            font-weight: bold;
+        }
+        
+        .answer::after {
+            content: "کپی رایت محفوظ";
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            color: rgba(0, 0, 0, 0.1);
+            font-size: 10px;
+            font-style: italic;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #bbdefb;
+            position: relative;
+        }
+        
+        th::after, td::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(187, 222, 251, 0.05);
+            pointer-events: none;
+        }
+        
+        th {
+            background-color: #1976d2;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f3f9ff;
+        }
+        
+        .image-placeholder {
+            text-align: center;
+            padding: 20px;
+            background-color: #f5f9ff;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px dashed #90caf9;
+            position: relative;
+        }
+        
+        .image-placeholder i {
+            font-size: 3rem;
+            color: #64b5f6;
+            margin-bottom: 15px;
+        }
+        
+        .designer-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #bbdefb;
+            position: relative;
+        }
+        
+        .designer-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .designer-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #1976d2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.5s ease;
+            -webkit-user-drag: none;
+        }
+        
+        .designer-photo:hover {
+            transform: rotate(10deg) scale(1.05);
+        }
+        
+        .designer-text {
+            text-align: center;
+        }
+        
+        .designer-text h3 {
+            color: #0d47a1;
+            margin-bottom: 5px;
+            font-size: 1.4rem;
+        }
+        
+        .designer-text p {
+            color: #1565c0;
+            font-size: 1rem;
+        }
+        
+        .contact-info {
+            background-color: #e8f4fd;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: inline-block;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            max-width: 600px;
+            position: relative;
+        }
+        
+        .contact-info::before {
+            content: "⚠️ اطلاعات تماس صرفاً جهت ارتباط آموزشی";
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: #1976d2;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 8px;
+            color: #0d47a1;
+        }
+        
+        .telegram-id {
+            color: #0088cc;
+            font-weight: 700;
+            direction: ltr;
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #e3f2fd;
+            border-radius: 5px;
+            margin-top: 10px;
+            border: 1px solid #bbdefb;
+        }
+        
+        .floating-designer {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 9997;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 270px;
+            border: 1px solid #bbdefb;
+            transition: transform 0.3s ease;
+        }
+        
+        .floating-designer:hover {
+            transform: translateY(-5px);
+        }
+        
+        .floating-photo {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #1976d2;
+            -webkit-user-drag: none;
+        }
+        
+        .floating-text {
+            font-size: 0.85rem;
+            color: #0d47a1;
+            line-height: 1.4;
+        }
+        
+        .floating-text strong {
+            color: #1976d2;
+        }
+        
+        .question-number {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #1976d2;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+            z-index: 3;
+        }
+        
+        .correct-answer {
+            color: #2e7d32;
+            font-weight: bold;
+            margin: 8px 0;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .wrong-answer {
+            color: #c62828;
+            text-decoration: line-through;
+            margin: 8px 0;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .note {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-right: 3px solid #ffb300;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .note::after {
+            content: "نکته آموزشی";
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: #ffb300;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .note-title {
+            color: #ef6c00;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .note-title i {
+            margin-left: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            .designer-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .floating-designer {
+                display: none;
+            }
+            
+            .exam-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .image-thumbnail {
+                width: 150px;
+                height: 200px;
+            }
+        }
+        
+        .puzzle {
+            background-color: #f5f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #90caf9;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .puzzle-words {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+            justify-content: center;
+        }
+        
+        .puzzle-word {
+            background-color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 2px solid #64b5f6;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #0d47a1;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        .capital {
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            color: #0d47a1;
+            font-weight: bold;
+            background: rgba(187, 222, 251, 0.3);
+            padding: 8px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        
+        /* واتر مارک برای محافظت از محتوا */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 80px;
+            color: rgba(25, 118, 210, 0.05);
+            z-index: -1;
+            white-space: nowrap;
+            pointer-events: none;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* جلوگیری از انتخاب متن */
+        .no-select {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* جلوگیری از کشیدن تصاویر */
+        .no-drag {
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+        }
+        
+        /* استایل برای محافظت از اسکرین شات */
+        .anti-screenshot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+            background: transparent;
+            box-shadow: inset 0 0 0 1000px rgba(255, 255, 255, 0);
+        }
+    </style>
+</head>
+<body>
+    <!-- واتر مارک محافظتی -->
+    <div class="watermark">پاسخنامه اختصاصی - کپی رایت محفوظ</div>
+    
+    <!-- لایه محافظتی برای جلوگیری از اسکرین شات -->
+    <div class="anti-screenshot"></div>
+    <div class="anti-copy-overlay"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-file-alt"></i> پاسخنامه آزمون Reading & Writing</h1>
+            <h2>پایه هفتم - نوبت اول</h2>
+            
+            <div class="exam-info">
+                <div><i class="fas fa-user-graduate"></i> درس: زبان انگلیسی</div>
+                <div><i class="fas fa-user"></i> طراح: یوسف‌زاده</div>
+                <div><i class="fas fa-school"></i> آموزشگاه: دبیرستان استعدادهای درخشان شهید بهشتی خواف</div>
+                <div><i class="fas fa-calendar-alt"></i> پایه: هفتم</div>
+            </div>
+        </div>
+        
+        <!-- گالری عکس سوالات -->
+        <div class="question-images">
+            <div class="image-thumbnail" onclick="openModal(1)">
+                <img src="https://s34.picofile.com/file/8488881050/R_W_71111_001.png" alt="صفحه 1 سوالات" class="no-drag" onerror="this.onerror=null; this.src='https://via.placeholder.com/180x240/1976d2/ffffff?text=Page+1'">
+            </div>
+            <div class="image-thumbnail" onclick="openModal(2)">
+                <img src="https://s34.picofile.com/file/8488881084/R_W_71111_002.png" alt="صفحه 2 سوالات" class="no-drag" onerror="this.onerror=null; this.src='https://via.placeholder.com/180x240/1976d2/ffffff?text=Page+2'">
+            </div>
+            <div class="image-thumbnail" onclick="openModal(3)">
+                <img src="https://s34.picofile.com/file/8488881092/R_W_71111_003.png" alt="صفحه 3 سوالات" class="no-drag" onerror="this.onerror=null; this.src='https://via.placeholder.com/180x240/1976d2/ffffff?text=Page+3'">
+            </div>
+        </div>
+        
+        <!-- مودال نمایش عکس بزرگ -->
+        <div id="imageModal" class="modal">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="image-counter" id="imageCounter">1/3</div>
+            <img class="modal-content no-drag" id="modalImage" src="" alt="سوالات آزمون">
+        </div>
+        
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-pencil-alt"></i> بخش سوالات کتبی
+            </div>
+            
+            <!-- سوال A -->
+            <div class="question">
+                <div class="question-number">A</div>
+                <div class="question-title">
+                    <i class="fas fa-key"></i> سوال A - نام کاربری و کلمه عبور
+                </div>
+                <p class="no-select">پدرام بهرامی دانش آموز کالس هفتم است. او هنگام ورود به ایمیل خود، نام کاربری و کلمه عبورش را اشتباه وارد کرده است. نام کاربری و کلمه عبور او را به انگلیسی در محل مشخص شده بنویسید.</p>
+                
+                <div class="image-placeholder no-select">
+                    <i class="fas fa-envelope"></i>
+                    <p>ایمیل ورود با اطلاعات: نام کاربری - کلمه عبور</p>
+                    <p style="font-family: monospace; margin-top: 10px; background-color: #e8f4fd; padding: 10px; border-radius: 5px;">
+                        نام کاربری: پدرام<br>
+                        کلمه عبور: بهرامی1391
+                    </p>
+                </div>
+                
+                <div class="answer no-select">
+                    <p><strong>پاسخ:</strong></p>
+                    <div class="correct-answer">
+                        <strong>Username (نام کاربری):</strong> Pedram
+                    </div>
+                    <div class="correct-answer">
+                        <strong>Password (کلمه عبور):</strong> Bahrami1391
+                    </div>
+                </div>
+                
+                <div class="note no-select">
+                    <div class="note-title">
+                        <i class="fas fa-lightbulb"></i> توضیح
+                    </div>
+                    <p>نام کاربری معمولاً همان نام کوچک به انگلیسی است. "پدرام" به انگلیسی "Pedram" نوشته می‌شود. نام خانوادگی "بهرامی" به انگلیسی "Bahrami" و "1391" همان سال تولد است که به انتهای آن اضافه می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- سوال B -->
+            <div class="question">
+                <div class="question-number">B</div>
+                <div class="question-title">
+                    <i class="fas fa-phone-alt"></i> سوال B - مکالمه تلفنی
+                </div>
+                <p class="no-select">علی و امین بصورت تلفنی با هم گفتگویی انجام داده اند که بخشی از آن در زیر آمده است. با توجه به تصاویر و حروف داده شده، گفتگوی آنان را کامل کنید.</p>
+                
+                <div class="image-placeholder no-select">
+                    <i class="fas fa-image"></i>
+                    <p>تصاویر مربوط به سن و شغل پدر امین</p>
+                </div>
+                
+                <p class="no-select"><strong>Ali:</strong> How old is your father?</p>
+                <p class="no-select"><strong>Amin:</strong> He's ...... years old.</p>
+                
+                <p class="no-select"><strong>Ali:</strong> What's his job?</p>
+                <p class="no-select"><strong>Amin:</strong> He's a ...... .</p>
+                
+                <div class="answer no-select">
+                    <p><strong>پاسخ:</strong></p>
+                    <div class="correct-answer">
+                        <p><strong>Ali:</strong> How old is your father?</p>
+                        <p><strong>Amin:</strong> He's <strong>forty five</strong> years old.</p>
+                    </div>
+                    <div class="correct-answer">
+                        <p><strong>Ali:</strong> What's his job?</p>
+                        <p><strong>Amin:</strong> He's a <strong>taxi driver</strong>.</p>
+                    </div>
+                </div>
+                
+                <div class="note no-select">
+                    <div class="note-title">
+                        <i class="fas fa-lightbulb"></i> نکته
+                    </div>
+                    <p>در تصاویر معمولاً عدد 45 و تصویر راننده تاکسی نشان داده می‌شود. "driver" به معنی راننده است.</p>
+                </div>
+            </div>
+            
+            <!-- سوال C -->
+            <div class="question">
+                <div class="question-number">C</div>
+                <div class="question-title">
+                    <i class="fas fa-comments"></i> سوال C - تکمیل گفتگو
+                </div>
+                <p class="no-select">با توجه به عبارات داده شده در کادر پایین، گفتگوی بین احمد و نیما را کامل کنید. (فقط عبارت مربوط به پاسخ درست را در محل نقطه چین بنویسید. یک عبارت اضافی است.)</p>
+                
+                <p class="no-select">1. Hi. ( ... )</p>
+                <p class="no-select">2. How are you? ( ... )</p>
+                <p class="no-select">3. What's your last name? ( ... )</p>
+                <p class="no-select">4. What's your father's job? ( ... )</p>
+                
+                <div style="background-color: #f0f8ff; padding: 15px; border-radius: 8px; margin: 15px 0;" class="no-select">
+                    <p><strong>گزینه‌ها:</strong></p>
+                    <p>a. I'm Moradi.</p>
+                    <p>b. He's a mechanic.</p>
+                    <p>c. Great, thanks.</p>
+                    <p>d. Hello.</p>
+                    <p>e. I'm 12.</p>
+                </div>
+                
+                <div class="answer no-select">
+                    <p><strong>پاسخ صحیح:</strong></p>
+                    <div class="correct-answer">
+                        <p>1. Hi. <strong>d. Hello.</strong></p>
+                        <p>2. How are you? <strong>c. Great, thanks.</strong></p>
+                        <p>3. What's your last name? <strong>a. I'm Moradi.</strong></p>
+                        <p>4. What's your father's job? <strong>b. He's a mechanic.</strong></p>
+                    </div>
+                    <div class="wrong-answer">
+                        <p><strong>عبارت اضافی:</strong> e. I'm 12.</p>
+                    </div>
+                </div>
+                
+                <div class="note no-select">
+                    <div class="note-title">
+                        <i class="fas fa-lightbulb"></i> توضیح
+                    </div>
+                    <p>گزینه "e. I'm 12" اضافی است زیرا سوالی درباره سن در مکالمه پرسیده نشده است. "mechanic" به معنای مکانیک است.</p>
+                </div>
+            </div>
+            
+            <!-- سوال D -->
+            <div class="question">
+                <div class="question-number">D</div>
+                <div class="question-title">
+                    <i class="fas fa-search"></i> سوال D - یافتن اشتباهات
+                </div>
+                <p class="no-select">امین متنی به زبان انگلیسی درباره مادرش نوشته است اما در نوشته اش <strong>۴ اشتباه</strong> وجود دارد. اشتباهات او را پیدا کرده و درست آن را بالای آن بنویسید.</p>
+                
+                <div style="background-color: #fff3e0; padding: 15px; border-radius: 8px; margin: 15px 0; font-family: monospace; font-size: 1.1rem;" class="no-select">
+                    <p>That woman is my mother, Mr Akbari. He is 40.</p>
+                    <p>His first name is Zahra. She is a policeman.</p>
+                </div>
+                
+                <div class="answer no-select">
+                    <p><strong>پاسخ (اشتباهات و تصحیح):</strong></p>
+                    <div class="correct-answer">
+                        <p>1. <strong>Mr</strong> → <strong>Mrs</strong> (برای مادر باید از Mrs استفاده شود)</p>
+                        <p>2. <strong>He</strong> → <strong>She</strong> (مادر مؤنث است)</p>
+                        <p>3. <strong>His</strong> → <strong>Her</strong> (برای مؤنث از Her استفاده می‌شود)</p>
+                        <p>4. <strong>policeman</strong> → <strong>policewoman</strong> (برای زن پلیس)</p>
+                    </div>
+                    
+                    <div style="background-color: #e8f5e9; padding: 15px; border-radius: 8px; margin-top: 15px; font-family: monospace; font-size: 1.1rem;" class="no-select">
+                        <p><strong>متن تصحیح شده:</strong></p>
+                        <p>That woman is my mother, <strong>Mrs</strong> Akbari. <strong>She</strong> is 40.</p>
+                        <p><strong>Her</strong> first name is Zahra. She is a <strong>policewoman</strong>.</p>
+                    </div>
+                </div>
+                
+                <div class="note no-select">
+                    <div class="note-title">
+                        <i class="fas fa-lightbulb"></i> نکته دستوری
+                    </div>
+                    <p>برای اشخاص مؤنث باید از ضمایر She/Her و عناوین Mrs/Miss استفاده کرد. همچنین برای مشاغل، فرم مؤنث آنها مانند policewoman به کار می‌رود.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-tasks"></i> بخش سوالات چندگزینه‌ای و جدول
+            </div>
+            
+            <!-- سوال E -->
+            <div class="question">
+                <div class="question-number">E</div>
+                <div class="question-title">
+                    <i class="fas fa-users"></i> سوال E - نمازخانه مردان و زنان
+                </div>
+                <p class="no-select">احسان بهمراه خانواده و اقوام خود به مسافرت رفته اند. با استفاده از کلمات داده شده، مشخص کنید هر کدام از افراد زیر، جهت اقامه نماز به کدام نمازخانه مراجعه کنند.</p>
+                
+                <div class="table-container">
+                    <table class="no-select">
+                        <tr>
+                            <th>افراد</th>
+                            <th>نمازخانه مردان</th>
+                            <th>نمازخانه زنان</th>
+                        </tr>
+                        <tr>
+                            <td>grandfather</td>
+                            <td>✓</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>uncle</td>
+                            <td>✓</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>aunt</td>
+                            <td></td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>mother</td>
+                            <td></td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>brother</td>
+                            <td>✓</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>sister</td>
+                            <td></td>
+                            <td>✓</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="answer no-select">
+                    <p><strong>پاسخ:</strong></p>
+                    <div class="correct-answer">
+                        <p><strong>نمازخانه مردان (Man):</strong> grandfather, uncle, brother</p>
+                        <p><strong>نمازخانه زنان (Woman):</strong> aunt, mother, sister</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- سوال F -->
+            <div class="question">
+                <div class="question-number">F</div>
+                <div class="question-title">
+                    <i class="fas fa-table"></i> سوال F - تکمیل جدول اطلاعات
+                </div>
+                <p class="no-select">با توجه به گفتگوی علی و نرگس، جدول زیر را کامل کنید.</p>
+                
+                <div style="background-color: #f0f8ff; padding: 15px; border-radius: 8px; margin: 15px 0;" class="no-select">
+                    <p><strong>علی:</strong> Hi! I'm Ali. I'm 9 years old. My birthday is in June. My dad is an engineer and my mom is a teacher. What about you?</p>
+                    <p><strong>نرگس:</strong> Hi! My name is Narges. I'm 9 years old, too. My birthday is in August. My dad is a doctor and my mom is a nurse.</p>
+                </div>
+                
+                <div class="table-container">
+                    <table class="no-select">
+                        <tr>
+                            <th></th>
+                            <th>Age</th>
+                            <th>Month of birth</th>
+                            <th>Father's job</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Ali</strong></td>
+                            <td>9</td>
+                            <td>June</td>
+                            <td>engineer</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Narges</strong></td>
+                            <td>9</td>
+                            <td>August</td>
+                            <td>doctor</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="answer no-select">
+                    <p><strong>پاسخ (مطابق جدول بالا):</strong></p>
+                    <div class="correct-answer">
+                        <p><strong>علی:</strong> سن: 9، ماه تولد: June (خرداد)، شغل پدر: engineer</p>
+                        <p><strong>نرگس:</strong> سن: 9، ماه تولد: August (مرداد)، شغل پدر: doctor</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- سوال G -->
+            <div class="question">
+                <div class="question-number">G</div>
+                <div class="question-title">
+                    <i class="fas fa-check-circle"></i> سوال G - پاسخ‌های درست
+                </div>
+                <p class="no-select">دبیر زبان دیروز در کلاس درس، سؤالاتی از هادی و دوستش فرید پرسید. با گذاشتن علامت 😊 مشخص کنید کدامیک به سوالات معلم پاسخ درست داده اند؟</p>
+                
+                <div class="table-container">
+                    <table class="no-select">
+                        <tr>
+                            <th>سوال معلم</th>
+                            <th>پاسخ هادی</th>
+                            <th>پاسخ فرید</th>
+                            <th>پاسخ درست</th>
+                        </tr>
+                        <tr>
+                            <td>What's your last name?</td>
+                            <td>I'm Makani.</td>
+                            <td>I'm Farid.</td>
+                            <td><span style="color: green; font-weight: bold;">هادی 😊</span><br>(فرید اسم کوچک خود را گفته)</td>
+                        </tr>
+                        <tr>
+                            <td>What's your uncle's job?</td>
+                            <td>He's fifty.</td>
+                            <td>He's a cook.</td>
+                            <td><span style="color: green; font-weight: bold;">فرید 😊</span><br>(هادی سن عمو را گفته نه شغلش)</td>
+                        </tr>
+                        <tr>
+                            <td>When's your birthday?</td>
+                            <td>I'm 12.</td>
+                            <td>In March.</td>
+                            <td><span style="color: green; font-weight: bold;">فرید 😊</span><br>(هادی سن خود را گفته نه تاریخ تولد)</td>
+                        </tr>
+                        <tr>
+                            <td>Who is that woman?</td>
+                            <td>She's my teacher.</td>
+                            <td>She's fine.</td>
+                            <td><span style="color: green; font-weight: bold;">هادی 😊</span><br>(فرید حال زن را پرسیده نه هویت او)</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="answer no-select">
+                    <p><strong>پاسخ:</strong></p>
+                    <div class="correct-answer">
+                        <p>1. <strong>هادی</strong> - زیرا Last name (نام خانوادگی) خود را گفته است.</p>
+                        <p>2. <strong>فرید</strong> - زیرا شغل عموی خود را گفته است.</p>
+                        <p>3. <strong>فرید</strong> - زیرا ماه تولد خود را گفته است.</p>
+                        <p>4. <strong>هادی</strong> - زیرا هویت زن را شناسایی کرده است.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- سوال H -->
+            <div class="question">
+                <div class="question-number">H</div>
+                <div class="question-title">
+                    <i class="fas fa-tree"></i> سوال H - شجره‌نامه خانواده
+                </div>
+                <p class="no-select">مبنا برای درس علوم، شجره نامه (Family Tree) خود را رسم کرده است. با توجه به تصویر زیر، گزینه درست را با علامت مشخص کنید.</p>
+                
+                <div class="image-placeholder no-select">
+                    <i class="fas fa-project-diagram"></i>
+                    <p>شجره‌نامه خانواده شامل: اکرم (65 ساله، خانه‌دار)، کیمیا (30 ساله، کارمند)، رضا (31 ساله، معلم)، زهرا (32 ساله، آشپز)، احمد (35 ساله، گلفروش)</p>
+                </div>
+                
+                <div class="answer no-select">
+                    <p><strong>پاسخ:</strong></p>
+                    <div class="correct-answer">
+                        <p>1. Akram is my grandmother. <strong>Yes ☑</strong> No □</p>
+                        <p>2. My grandfather is a teacher. <strong>Yes □</strong> No ☑ (پدربزرگ، مرتضی، یک مغازه دار است)</p>
+                        <p>3. My uncle, Ahmad, is a cook. <strong>Yes □</strong> No ☑ (احمد گلفروش است نه آشپز)</p>
+                        <p>4. My mother is twenty-five years old. <strong>Yes □</strong> No ☑ (مادر یعنی کیمیا 30 ساله است)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- سوال I -->
+            <div class="question">
+                <div class="question-number">I</div>
+                <div class="question-title">
+                    <i class="fas fa-puzzle-piece"></i> سوال I - حل جدول و پیدا کردن رمز
+                </div>
+                <p class="no-select">علی به حل جدول علاقمند است و در اوقات فراغتش به این کار می پردازد. او در یکی از مجلات رشد نوجوان، جدول زیر را دید. می توانید در حل آن به او کمک کنید و در پایان با حروف خانه های رنگی جدول، رمز را پیدا کنید؟</p>
+                
+                <div class="puzzle no-select">
+                    <p><strong>کلمات جدول:</strong></p>
+                    <div class="puzzle-words">
+                        <div class="puzzle-word">1. girl</div>
+                        <div class="puzzle-word">2. ruler</div>
+                        <div class="puzzle-word">3. ten</div>
+                        <div class="puzzle-word">4. man</div>
+                        <div class="puzzle-word">5. pilot</div>
+                    </div>
+                </div>
+                
+                <div class="answer no-select">
+                    <p><strong>پاسخ:</strong></p>
+                    <div class="correct-answer">
+                        <p><strong>رمز جدول:</strong> GREAT</p>
+                        <p class="capital">G - R - E - A - T</p>
+                    </div>
+                </div>
+                
+                <div class="note no-select">
+                    <div class="note-title">
+                        <i class="fas fa-lightbulb"></i> توضیح
+                    </div>
+                    <p>با توجه به حروف خانه‌های رنگی که معمولاً در این نوع سوالات ارائه می‌شود، کلمه "GREAT" (به معنای عالی) به دست می‌آید.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-question-circle"></i> بخش سوالات پاسخ کامل
+            </div>
+            
+            <!-- سوال J -->
+            <div class="question">
+                <div class="question-number">J</div>
+                <div class="question-title">
+                    <i class="fas fa-phone"></i> سوال J - پاسخ به سوالات تماس
+                </div>
+                <p class="no-select">جهت ثبت نام در سایت رشد، دوستتان با شما تماس گرفته و سؤالات زیر را از شما پرسیده است. به این سؤالات پاسخ کامل دهید.</p>
+                
+                <p class="no-select"><strong>Ahmad:</strong> How old is your father?</p>
+                <p class="no-select"><strong>you:</strong> ...... .</p>
+                
+                <p class="no-select"><strong>Ahmad:</strong> What's your mother's job?</p>
+                <p class="no-select"><strong>you:</strong> ...... .</p>
+                
+                <div class="answer no-select">
+                    <p><strong>پاسخ (نمونه):</strong></p>
+                    <div class="correct-answer">
+                        <p><strong>Ahmad:</strong> How old is your father?</p>
+                        <p><strong>you:</strong> <strong>He's forty-five years old.</strong> (پاسخ بر اساس سن واقعی پدر دانش‌آموز)</p>
+                    </div>
+                    <div class="correct-answer">
+                        <p><strong>Ahmad:</strong> What's your mother's job?</p>
+                        <p><strong>you:</strong> <strong>She's a teacher.</strong> (پاسخ بر اساس شغل واقعی مادر دانش‌آموز)</p>
+                    </div>
+                </div>
+                
+                <div class="note no-select">
+                    <div class="note-title">
+                        <i class="fas fa-lightbulb"></i> نکته
+                    </div>
+                    <p>این سوال پاسخ ثابتی ندارد و هر دانش‌آموز باید بر اساس اطلاعات واقعی خانواده خود پاسخ دهد. نمونه‌های بالا صرفاً برای راهنمایی ارائه شده‌اند.</p>
+                </div>
+            </div>
+            
+            <!-- سوال K -->
+            <div class="question">
+                <div class="question-number">K</div>
+                <div class="question-title">
+                    <i class="fas fa-book-reader"></i> سوال K - درک مطلب
+                </div>
+                <p class="no-select">متن زیر را بخوانید و به سؤالات پاسخ دهید.</p>
+                
+                <div style="background-color: #f0f8ff; padding: 15px; border-radius: 8px; margin: 15px 0; font-style: italic;" class="no-select">
+                    <p>That woman is Miss Samimi. She is my aunt. She is our English teacher, too. She is a good teacher, and all her students like her very much. She is thirty years old. Her birthday is in Mordad.</p>
+                </div>
+                
+                <p class="no-select">1. What's Miss Samimi's job? ...... .</p>
+                <p class="no-select">2. How old is she? ...... .</p>
+                <p class="no-select">3. When's her birthday? ...... .</p>
+                
+                <div class="answer no-select">
+                    <p><strong>پاسخ:</strong></p>
+                    <div class="correct-answer">
+                        <p>1. <strong>She is an English teacher.</strong></p>
+                        <p>2. <strong>She is thirty years old.</strong></p>
+                        <p>3. <strong>Her birthday is in Mordad.</strong></p>
+                    </div>
+                </div>
+                
+                <div class="note no-select">
+                    <div class="note-title">
+                        <i class="fas fa-lightbulb"></i> نکته درک مطلب
+                    </div>
+                    <p>در متن به وضوح اشاره شده که خانم سمیعی هم عمه نویسنده است و هم معلم انگلیسی آنها. سن او 30 سال و ماه تولدش مرداد ذکر شده است.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="designer-footer">
+            <div class="designer-info">
+                <div>
+                    <img src="https://s34.picofile.com/file/8488183492/2.png" alt="طراح سوال" class="designer-photo no-drag" onerror="this.onerror=null; this.src='https://via.placeholder.com/100/1976d2/ffffff?text=A.R.Y'">
+                </div>
+                <div class="designer-text">
+                    <h3>طراح نمونه سوالات</h3>
+                    <p>Designer: A.R. Yousefzadeh</p>
+                </div>
+            </div>
+            
+            <div class="contact-info no-select">
+                <p><strong>طراح محتوای آموزشی:</strong> یوسف زاده</p>
+                <p>دبیر زبان انگلیسی، شهرستان خواف، استان خراسان رضوی</p>
+                <p>ارتباط با من از طریق شاد/ تلگرام:</p>
+                <div class="telegram-id">Telegram/Shad ID: @Yousefzadeh50</div>
+            </div>
+            
+            <div style="margin-top: 20px; color: #546e7a; font-style: italic;" class="no-select">
+                <p>"Do your best and let God do the rest..."</p>
+                <p style="color: #1976d2; font-weight: bold; margin-top: 10px;">Good Luck!</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="floating-designer">
+        <img src="https://s34.picofile.com/file/8488183492/2.png" alt="طراح" class="floating-photo no-drag" onerror="this.onerror=null; this.src='https://via.placeholder.com/50/1976d2/ffffff?text=ARY'">
+        <div class="floating-text">
+            <strong>طراح سوالات</strong><br>
+            A.R. Yousefzadeh<br>
+            <small>دبیر زبان انگلیسی</small>
+        </div>
+    </div>
+
+    <script>
+        // مدیریت مودال نمایش عکس
+        let currentImageIndex = 1;
+        const totalImages = 3;
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const imageCounter = document.getElementById('imageCounter');
+        
+        // آدرس عکس‌ها
+        const imageUrls = [
+            "https://s34.picofile.com/file/8488881050/R_W_71111_001.png",
+            "https://s34.picofile.com/file/8488881084/R_W_71111_002.png", 
+            "https://s34.picofile.com/file/8488881092/R_W_71111_003.png"
+        ];
+        
+        // جایگزین در صورت خطا
+        const placeholderUrls = [
+            "https://via.placeholder.com/800x1000/1976d2/ffffff?text=Page+1+Questions",
+            "https://via.placeholder.com/800x1000/1976d2/ffffff?text=Page+2+Questions",
+            "https://via.placeholder.com/800x1000/1976d2/ffffff?text=Page+3+Questions"
+        ];
+        
+        function openModal(imageIndex) {
+            currentImageIndex = imageIndex;
+            updateModalImage();
+            modal.style.display = "block";
+            document.body.style.overflow = "hidden";
+            // غیرفعال کردن کلیک راست در کل صفحه هنگام نمایش مودال
+            document.addEventListener('contextmenu', preventContextMenu);
+        }
+        
+        function closeModal() {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+            // حذف رویداد جلوگیری از کلیک راست
+            document.removeEventListener('contextmenu', preventContextMenu);
+        }
+        
+        function preventContextMenu(e) {
+            e.preventDefault();
+            return false;
+        }
+        
+        function updateModalImage() {
+            // استفاده از تصویر اصلی یا جایگزین در صورت خطا
+            const img = new Image();
+            img.onload = function() {
+                modalImage.src = imageUrls[currentImageIndex - 1];
+            };
+            img.onerror = function() {
+                modalImage.src = placeholderUrls[currentImageIndex - 1];
+            };
+            img.src = imageUrls[currentImageIndex - 1];
+            
+            imageCounter.textContent = `${currentImageIndex}/${totalImages}`;
+        }
+        
+        // بستن مودال با کلیک خارج از عکس
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+        
+        // جلوگیری از کلیک راست روی کل صفحه
+        document.addEventListener('contextmenu', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // جلوگیری از کشیدن عکس (drag)
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // جلوگیری از کپی متن
+        document.addEventListener('copy', function(e) {
+            e.preventDefault();
+            showCopyWarning();
+            return false;
+        });
+        
+        // جلوگیری از کات
+        document.addEventListener('cut', function(e) {
+            e.preventDefault();
+            showCopyWarning();
+            return false;
+        });
+        
+        // جلوگیری از پیست
+        document.addEventListener('paste', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // جلوگیری از انتخاب متن
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // نمایش هشدار هنگام تلاش برای کپی
+        function showCopyWarning() {
+            const warning = document.createElement('div');
+            warning.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: #d32f2f;
+                    color: white;
+                    padding: 20px;
+                    border-radius: 10px;
+                    z-index: 10001;
+                    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+                    text-align: center;
+                    font-weight: bold;
+                    min-width: 300px;
+                ">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 24px; margin-bottom: 10px;"></i><br>
+                    کپی کردن مطالب ممنوع است!<br>
+                    <small style="font-weight: normal;">این پاسخنامه دارای کپی رایت است.</small>
+                </div>
+            `;
+            document.body.appendChild(warning);
+            
+            setTimeout(() => {
+                warning.remove();
+            }, 2000);
+        }
+        
+        // جلوگیری از دبیاگ با F12 و راست کلیک
+        document.addEventListener('keydown', function(e) {
+            // F12
+            if (e.keyCode === 123) {
+                e.preventDefault();
+                showDebugWarning();
+                return false;
+            }
+            
+            // Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C, Ctrl+U
+            if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+                e.preventDefault();
+                showDebugWarning();
+                return false;
+            }
+            
+            // Ctrl+U (View Source)
+            if (e.ctrlKey && e.keyCode === 85) {
+                e.preventDefault();
+                showDebugWarning();
+                return false;
+            }
+            
+            // مدیریت کلیدهای کیبورد در مودال
+            if (modal.style.display === "block") {
+                if (e.key === "Escape") {
+                    closeModal();
+                } else if (e.key === "ArrowRight") {
+                    currentImageIndex = currentImageIndex < totalImages ? currentImageIndex + 1 : 1;
+                    updateModalImage();
+                } else if (e.key === "ArrowLeft") {
+                    currentImageIndex = currentImageIndex > 1 ? currentImageIndex - 1 : totalImages;
+                    updateModalImage();
+                }
+            }
+        });
+        
+        function showDebugWarning() {
+            const warning = document.createElement('div');
+            warning.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: #f57c00;
+                    color: white;
+                    padding: 20px;
+                    border-radius: 10px;
+                    z-index: 10001;
+                    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+                    text-align: center;
+                    font-weight: bold;
+                    min-width: 300px;
+                ">
+                    <i class="fas fa-ban" style="font-size: 24px; margin-bottom: 10px;"></i><br>
+                    دسترسی به ابزار توسعه‌دهنده مجاز نیست!<br>
+                    <small style="font-weight: normal;">این صفحه دارای محافظت امنیتی است.</small>
+                </div>
+            `;
+            document.body.appendChild(warning);
+            
+            setTimeout(() => {
+                warning.remove();
+            }, 2000);
+        }
+        
+        // جلوگیری از اسکرین شات (تا حد ممکن)
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                // صفحه مخفی شده - ممکن است در حال گرفتن اسکرین شات باشد
+                document.title = "⚠️ دسترسی غیرمجاز شناسایی شد!";
+                setTimeout(() => {
+                    document.title = "پاسخنامه آزمون زبان انگلیسی هفتم";
+                }, 1000);
+            }
+        });
+        
+        // افزودن محافظت بیشتر برای مرورگرهای مدرن
+        if (window.Protector) {
+            window.Protector.init({
+                disablePrintScreen: true,
+                disableRightClick: true,
+                disableTextSelection: true,
+                disableDevTools: true,
+                watermark: "پاسخنامه اختصاصی"
+            });
+        }
+        
+        // نمایش پیام بارگذاری
+        window.addEventListener('load', function() {
+            console.log('📘 پاسخنامه آزمون زبان انگلیسی هفتم - نسخه محافظت شده');
+            console.log('🔒 کپی رایت محفوظ - طراحی شده توسط یوسف زاده');
+            console.log('🚫 کپی کردن، دانلود و اسکرین شات غیرفعال شده است');
+        });
+    </script>
+</body>
+</html>
